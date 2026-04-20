@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kate West Dance Portfolio | Utah</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dusty-pink: #d4a5a9;
+            --light-blush: #fce4ec;
+            --dark-berry: #8e6c70;
+        }
+
+        #sideNav {
+            background-color: var(--dusty-pink) !important;
+        }
+
+        .bg-primary {
+            background-color: var(--dusty-pink) !important;
+        }
+
+        .text-primary {
+            color: var(--dusty-pink) !important;
+        }
+
+        a { color: var(--dark-berry); }
+        a:hover { color: var(--dusty-pink); }
+
+        .social-icons .social-icon {
+            background-color: var(--light-blush) !important;
+            color: var(--dusty-pink) !important;
+        }
+
+        .social-icons .social-icon:hover {
+            background-color: var(--dusty-pink) !important;
+            color: #ffffff !important;
+        }
+
+        hr { border-top: 1px solid var(--light-blush); }
+
+        .img-profile {
+            border: 0.5rem solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        :root {
+            --bg-color: #fffaf9;
+            --secondary-bg: #fdf2f0;
+            --text-main: #4a4442;
+            --text-muted: #8c827f;
+            --accent: #e8b8ab;
+            --accent-hover: #d4a396;
+            --glass: rgba(255, 250, 249, 0.9);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            letter-spacing: 0.02em;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            padding: 15px 50px;
+            box-shadow: 0 2px 20px rgba(232, 184, 171, 0.15);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&q=80&w=2000') no-repeat center/cover;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-style: italic;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border: 1px solid var(--accent);
+            text-decoration: none;
+        }
+
+        .section {
+            padding: 120px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .media-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- SIDEBAR NAV -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+        <a class="navbar-brand js-scroll-trigger" href="#page-top">
+            <span class="d-block d-lg-none">Kate West</span>
+            <span class="d-none d-lg-block">
+                <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/IMG_2941.JPG" alt="Kate West" />
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#education">Education</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#interests">Interests</a></li>
+                <li><a href="index.html#awards">Awards</a></li>
+                <li><a href="aigame.html">Ai Game</a></li>
+                <li><a href="scratch.html">Scratch Page</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- TOP NAV -->
+    <nav id="navbar">
+        <div class="logo">Kate West</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#media">Media</a></li>
+            <li><a href="#book">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Grace in <br> Motion</h1>
+            <a href="#book" class="btn">Inquire Privately</a>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+        <h2 class="section-title">Creative Services</h2>
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Choreography</h3>
+                <p>Custom choreography for solos and group performances with strong storytelling and technique.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Technique Training</h3>
+                <p>Focused training in turns, jumps, flexibility, and performance quality.</p>
+                <span class="location-badge">Utah</span>
+            </div>
+
+            <div class="service-card">
+                <h3>Dance Coaching</h3>
+                <p>Preparation for auditions, competitions, and collegiate dance opportunities.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="section" id="media">
+        <h2 class="section-title">Performance</h2>
+        <div class="media-container">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/INlfFOs1Jss" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="book">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-form">
+            <form>
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="5" placeholder="Message"></textarea>
+                <button type="submit" class="submit-btn">Send</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="text-align:center; padding:40px;">
+        <p>&copy; 2026 Kate West Dance</p>
+    </footer>
+
+</body>
+</html>

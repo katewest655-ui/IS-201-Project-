@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Crossy Road</title>
+
+    <!-- Your CSS -->
+    <link href="css/styles.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffecf2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #game-container {
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 8px solid white;
+        }
+
+        canvas {
+            display: block;
+            background: skyblue;
+        }
+
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+
+        .score-board {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        #start-screen {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 182, 193, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+        <a class="navbar-brand js-scroll-trigger" href="#page-top">
+            <span class="d-block d-lg-none">Kate West</span>
+            <span class="d-none d-lg-block">
+                <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="assets/img/IMG_2941.JPG" alt="..." />
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="index.html#about">About</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="index.html#experience">Experience</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="index.html#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="index.html#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="index.html#interests">Interests</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="index.html#awards">Awards</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="aigame.html">Ai Game</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="scratch.html">Scratch Page</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- GAME -->
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="ui">
+            <div class="score-board" id="score">0</div>
+        </div>
+
+        <div id="start-screen">
+            <h1>SPRING HOP</h1>
+            <p>Use Arrow Keys to Move<br>Avoid the Pink Trucks!</p>
+            <p><strong>Click to Start</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('score');
+        const startScreen = document.getElementById('start-screen');
+
+        const GRID = 40;
+        const COLUMNS = 11;
+        const ROWS = 15;
+
+        canvas.width = COLUMNS * GRID;
+        canvas.height = ROWS * GRID;
+
+        let gameActive = false;
+        let score = 0;
+        let lanes = [];
+
+        let player = { x: 5, y: 2 };
+        let cameraY = 0;
+
+        const COLORS = {
+            grass: '#A7D477',
+            road: '#95a5a6',
+            car: '#FF80A4',
+            sky: '#87CEEB'
+        };
+
+        class Lane {
+            constructor(index) {
+                this.y = index;
+                this.type = Math.random() > 0.4 ? 'grass' : 'road';
+                this.obstacles = [];
+
+                if (this.type === 'road') {
+                    this.speed = (Math.random() * 0.05) + 0.02;
+                    if (Math.random() > 0.5) this.speed *= -1;
+
+                    for (let i = 0; i < 3; i++) {
+                        this.obstacles.push({ x: Math.random() * COLUMNS, width: 1.5 });
+                    }
+                }
+            }
+
+            update() {
+                if (this.type === 'road') {
+                    this.obstacles.forEach(car => {
+                        car.x += this.speed;
+                        if (car.x > COLUMNS) car.x = -car.width;
+                        if (car.x < -car.width) car.x = COLUMNS;
+                    });
+                }
+            }
+
+            draw(viewY) {
+                const drawY = (ROWS - 1 - (this.y - viewY)) * GRID;
+
+                ctx.fillStyle = this.type === 'grass' ? COLORS.grass : COLORS.road;
+                ctx.fillRect(0, drawY, canvas.width, GRID);
+
+                this.obstacles.forEach(obs => {
+                    if (this.type === 'road') {
+                        ctx.fillStyle = COLORS.car;
+                        ctx.fillRect(obs.x * GRID, drawY + 5, obs.width * GRID, GRID - 10);
+                    }
+                });
+            }
+        }
+
+        function initGame() {
+            lanes = [];
+            for (let i = 0; i < ROWS + 5; i++) {
+                let l = new Lane(i);
+                if (i < 5) l.type = 'grass';
+                lanes.push(l);
+            }
+
+            player = { x: 5, y: 2 };
+            score = 0;
+            cameraY = 0;
+            scoreEl.innerText = score;
+        }
+
+        function update() {
+            if (!gameActive) return;
+
+            cameraY += (player.y - cameraY - 3) * 0.1;
+
+            if (lanes[lanes.length - 1].y < player.y + ROWS) {
+                lanes.push(new Lane(lanes[lanes.length - 1].y + 1));
+            }
+
+            lanes.forEach(lane => {
+                lane.update();
+
+                if (lane.y === Math.floor(player.y)) {
+                    lane.obstacles.forEach(obs => {
+                        if (lane.type === 'road') {
+                            if (player.x > obs.x && player.x < obs.x + obs.width) {
+                                gameOver();
+                            }
+                        }
+                    });
+                }
+            });
+
+            if (player.y < cameraY - 1) gameOver();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = COLORS.sky;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            lanes.forEach(lane => lane.draw(cameraY));
+
+            const playerDrawY = (ROWS - 1 - (player.y - cameraY)) * GRID;
+
+            ctx.fillStyle = 'white';
+            ctx.fillRect(player.x * GRID + 5, playerDrawY + 5, GRID - 10, GRID - 10);
+
+            requestAnimationFrame(() => {
+                update();
+                draw();
+            });
+        }
+
+        function gameOver() {
+            gameActive = false;
+            startScreen.style.display = 'flex';
+            startScreen.innerHTML = `<h1>CRASHED!</h1><p>Score: ${score}</p><p>Click to Try Again</p>`;
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (!gameActive) return;
+
+            if (e.key === 'ArrowUp') player.y++;
+            if (e.key === 'ArrowDown') player.y--;
+            if (e.key === 'ArrowLeft' && player.x > 0) player.x--;
+            if (e.key === 'ArrowRight' && player.x < COLUMNS - 1) player.x++;
+
+            if (player.y > score) {
+                score = Math.floor(player.y);
+                scoreEl.innerText = score;
+            }
+        });
+
+        startScreen.addEventListener('click', () => {
+            initGame();
+            gameActive = true;
+            startScreen.style.display = 'none';
+        });
+
+        draw();
+    </script>
+
+</body>
+</html>
